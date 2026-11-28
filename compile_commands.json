@@ -1,0 +1,17 @@
+[
+  {
+    "directory": "/home/tommy/code/mini-hpc",
+    "file": "src/communication.cpp",
+    "command": "mpicxx -std=c++17 -g -O0 -Wall -c src/communication.cpp -o /tmp/mini-hpc-obj/communication.o -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi"
+  },
+  {
+    "directory": "/home/tommy/code/mini-hpc",
+    "file": "src/hello.cpp",
+    "command": "mpicxx -std=c++17 -g -O0 -Wall -c src/hello.cpp -o /tmp/mini-hpc-obj/hello.o -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi"
+  },
+  {
+    "directory": "/home/tommy/code/mini-hpc",
+    "file": "src/ring.cpp",
+    "command": "mpicxx -std=c++17 -g -O0 -Wall -c src/ring.cpp -o /tmp/mini-hpc-obj/ring.o -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi"
+  }
+]
