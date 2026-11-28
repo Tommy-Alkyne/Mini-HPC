@@ -2,7 +2,7 @@
 
 > 从基础 MPI 通信出发，逐步实现、验证和优化一个独立的小型并行流体求解器。
 
-**当前进度（2026-11-28）：Lesson 3.1 — Array Communication。**
+**当前进度（2026-11-28）：Lesson 3.1 已验收；下一课 Lesson 3.2 — One-dimensional Domain Decomposition（尚未开始）。**
 
 ## 学习与验收约定
 
@@ -39,10 +39,12 @@
 
 目标：从交换标量过渡到真实的一维网格并行计算。
 
-- [ ] **3.1 Array Communication — IN PROGRESS** — C++ 连续数组、指针与 MPI count。
+- [x] **3.1 Array Communication** — C++ 连续数组、指针与 MPI count。
   - 练习：`src/ring_array.cpp`，每个进程向右发送 3 个整数，从左接收 3 个整数。
   - 验收：四个进程分别收到正确的左邻居数组。
-- [ ] **3.2 One-dimensional Domain Decomposition** — 全局网格数、局部网格数、起始偏移、全局坐标；先假设网格数能够整除进程数。
+  - 已通过源码检查与四进程运行日志验收；修复数组越界。代码：[`src/ring_array.cpp`](src/ring_array.cpp)；运行记录：[`ring_array.out`](ring_array.out)；验收提交：[`f306b3c`](https://github.com/Tommy-Alkyne/Mini-HPC/commit/f306b3c658a5549fdef57088e08c854f457b8742)。
+  - 可选改进：使用 `N` 作为 MPI count，直接传入数组名。
+- [ ] **3.2 One-dimensional Domain Decomposition — NEXT** — 全局网格数、局部网格数、起始偏移、全局坐标；先假设网格数能够整除进程数。
   - 练习：将一个长度为 20 的全局数组分配到四个进程，每个进程只保存自己的 5 个物理元素。
   - 验收：各进程覆盖正确的全局索引范围，无重复、无遗漏。
 - [ ] **3.3 Ghost Cell Exchange** — 局部数组两端的 ghost cells；周期边界；向两个方向交换边界元素。
@@ -141,6 +143,7 @@
 | 2026-11-26 | 1.1、2.1 | 已完成 MPI hello 和基础点对点通信练习 |
 | 2026-11-28 | 2.2 | 修复相邻进程取余运算，四进程环形通信通过 |
 | 2026-11-28 | 3.4 | 串行浅水方程起始代码已提供，等待后续综合验收 |
-| 2026-11-28 | 3.1 | 当前课程：数组环形通信，待提交与验收 |
+| 2026-11-28 | 3.1 | 已验收：修复数组越界，四进程数组环形通信结果正确（`f306b3c`） |
+| 2026-11-28 | 3.2 | 下一课：一维区域分解，尚未开始 |
 
 本路线为可迭代的学习计划。后续可以根据实际进度增减练习，验收通过后更新对应复选框与 Progress Log。
