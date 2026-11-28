@@ -19,7 +19,7 @@ int main(int argc, char *argv[]){
 
     // TODO 1: 初始化发送数组
     // send_data[i] = rank * 10 + i
-    for(int i=0;i<=3;i++){
+    for(int i=0;i<N;i++){
         send_data[i]=rank * 10 +i;
     }
 
@@ -28,7 +28,7 @@ int main(int argc, char *argv[]){
 
     // TODO 3: 输出接收到的数组
     cout<<"rank: "<<rank<<endl;
-    for(int i=0;i<=3;i++){
+    for(int i=0;i<N;i++){
         cout<<recv_data[i]<<endl;
     }
 
