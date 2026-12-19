@@ -36,7 +36,7 @@ int main(int argc, char** argv)
     // TODO 4: 创建局部数组
     // 两端分别增加一个 Ghost Cell
     // 所有元素初始化为 -1
-    vector<int> a(local_n);
+    vector<int> a(local_n+2);
     for(int i=0;i<=local_n+1;i++){
         a[i]=-1;
     }
@@ -51,11 +51,11 @@ int main(int argc, char** argv)
 
     // TODO 6: 确定左右邻居进程
     // 非周期边界使用 MPI_PROC_NULL
-    if(rank=0){
+    if(rank==0){
         left=MPI_PROC_NULL;
         right=rank+1;
     }
-    else if (rank=1)
+    else if (rank==size-1)
     {
         /* code */
         left=rank-1;
@@ -70,19 +70,19 @@ int main(int argc, char** argv)
     // TODO 7: 使用 MPI_Sendrecv
     // 向右发送最右侧真实网格
     // 从左接收数据至左侧 Ghost Cell
-    MPI_Sendrecv(&a[end],1,MPI_INT,right,0,&a[start],1,MPI_INT,left,0,MPI_COMM_WORLD,MPI_STATUS_IGNORE);
+    MPI_Sendrecv(&a[local_n+1],1,MPI_INT,right,0,&a[0],1,MPI_INT,left,0,MPI_COMM_WORLD,MPI_STATUS_IGNORE);
 
 
     // TODO 8: 使用 MPI_Sendrecv
     // 向左发送最左侧真实网格
     // 从右接收数据至右侧 Ghost Cell
-    MPI_Sendrecv(&a[end],1,MPI_INT,left,0,&a[start],1,MPI_INT,right,0,MPI_COMM_WORLD,MPI_STATUS_IGNORE);
+    MPI_Sendrecv(&a[0],1,MPI_INT,left,0,&a[local_n+1],1,MPI_INT,right,0,MPI_COMM_WORLD,MPI_STATUS_IGNORE);
 
 
     // TODO 9: 输出整个局部数组
     // 包括两个 Ghost Cell
    cout<<"rank: "<<rank<<" local n: "<<local_n<<" start&end: "<<start<<"-"<<end<<endl;
-    for(int i=0;i<local_n;i++){
+    for(int i=0;i<=local_n+1;i++){
         cout<<a[i]<<endl;
     }
 
