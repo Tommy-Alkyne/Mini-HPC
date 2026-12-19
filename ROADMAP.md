@@ -2,7 +2,7 @@
 
 > 从基础 MPI 通信出发，逐步实现、验证和优化一个独立的小型并行流体求解器。
 
-**当前进度（2026-11-28）：Lesson 3.1 已验收；下一课 Lesson 3.2 — One-dimensional Domain Decomposition（尚未开始）。**
+**当前进度（2026-12-19）：Lesson 3.2 已验收；3.3 四进程非周期交换通过，周期与单进程边界待补验；开始 Lesson 3.4 — 1D Shallow Water Equation。**
 
 ## 学习与验收约定
 
@@ -44,14 +44,17 @@
   - 验收：四个进程分别收到正确的左邻居数组。
   - 已通过源码检查与四进程运行日志验收；修复数组越界。代码：[`src/ring_array.cpp`](src/ring_array.cpp)；运行记录：[`ring_array.out`](ring_array.out)；验收提交：[`f306b3c`](https://github.com/Tommy-Alkyne/Mini-HPC/commit/f306b3c658a5549fdef57088e08c854f457b8742)。
   - 可选改进：使用 `N` 作为 MPI count，直接传入数组名。
-- [ ] **3.2 One-dimensional Domain Decomposition — NEXT** — 全局网格数、局部网格数、起始偏移、全局坐标；先假设网格数能够整除进程数。
+- [x] **3.2 One-dimensional Domain Decomposition** — 全局网格数、局部网格数、起始偏移、全局坐标；先假设网格数能够整除进程数。
   - 练习：将一个长度为 20 的全局数组分配到四个进程，每个进程只保存自己的 5 个物理元素。
   - 验收：各进程覆盖正确的全局索引范围，无重复、无遗漏。
+  - 已通过 17 个网格、4 个进程的非整除划分测试（局部大小 5/4/4/4）。代码：[`src/1d_domain_decomposition.cpp`](src/1d_domain_decomposition.cpp)；运行记录：[`decomp.out`](decomp.out)；提交：[`b7a3a67`](../../commit/b7a3a67ec1dd007554ecaf1426e6c68dc7c0f555)。
 - [ ] **3.3 Ghost Cell Exchange** — 局部数组两端的 ghost cells；周期边界；向两个方向交换边界元素。
   - 练习：为上一节的局部数组增加两个 ghost cells，使用两次 `MPI_Sendrecv` 完成交换。
   - 验收：所有物理元素保持不变，左右 ghost cells 与相邻子域的边界元素一致，含单进程情形。
-- [ ] **3.4 Final Project: 1D Shallow Water Equation** — 将提供的串行有限体积求解器改造成 MPI 版本。
-  - 起始代码：[`src/shallow_water.cpp`](src/shallow_water.cpp)（串行参考版本已提供；并行验收尚未完成）。
+  - 四进程非周期交换验收通过：[`src/ghost_cell.cpp`](src/ghost_cell.cpp)，[`ghost_cell.out`](ghost_cell.out)，提交 [`87428a4`](../../commit/87428a44c98d1582077c71543e2601e42ad8f083)。单进程判断应检查 `size == 1` 而非 `N == 1`；周期边界与单进程测试在 3.4 中补验。
+- [ ] **3.4 Final Project: 1D Shallow Water Equation — IN PROGRESS** — 将提供的串行有限体积求解器改造成 MPI 版本。
+  - 串行参考：[`src/shallow_water.cpp`](src/shallow_water.cpp)，保持不变。
+  - MPI TODO 练习：[`src/shallow_water_mpi.cpp`](src/shallow_water_mpi.cpp)。提供数值通量、全局 CFL 与质量统计辅助函数；核心区域分解、周期 halo 交换、时间推进与输出由学习者补全。
   - 分步任务：
     - [ ] 初始化 MPI，分配局部数组，正确设置全局坐标与初始条件。
     - [ ] 传输每个边界网格的两个守恒变量；显式打包数组，避免假设结构体内存布局。
@@ -144,6 +147,9 @@
 | 2026-11-28 | 2.2 | 修复相邻进程取余运算，四进程环形通信通过 |
 | 2026-11-28 | 3.4 | 串行浅水方程起始代码已提供，等待后续综合验收 |
 | 2026-11-28 | 3.1 | 已验收：修复数组越界，四进程数组环形通信结果正确（`f306b3c`） |
-| 2026-11-28 | 3.2 | 下一课：一维区域分解，尚未开始 |
+| 2026-11-28 | 3.2 | 开始一维区域分解 |
+| 2026-12-19 | 3.2 | 已验收：17 个网格非整除分配至四进程 |
+| 2026-12-19 | 3.3 | 四进程非周期 ghost cell 交换通过（`87428a4`）；周期与单进程待补验 |
+| 2026-12-19 | 3.4 | 开始 MPI 浅水方程综合项目，TODO 框架已提供 |
 
 本路线为可迭代的学习计划。后续可以根据实际进度增减练习，验收通过后更新对应复选框与 Progress Log。
